@@ -1,12 +1,9 @@
+-- Grounded in holy-family-ai (contracts/LaunchpadToken.sol, src/main.rs, scripts/rea_inspector.py, scripts/rsi_engine.py)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def holy_family_aiUnitCostWei : Nat := 1
+def holy_family_aiMaxCap : Nat := 10000
+def holy_family_aiDecimals : Nat := 9
+inductive HolyFamilyAiErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
